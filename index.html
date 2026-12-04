@@ -3,26 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Admin – Karnival STEM Johor 2027</title>
+<title>Karnival STEM Johor 2027 – Pendaftaran</title>
+<meta name="description" content="Sistem Pendaftaran Karnival STEM Generasi Madani Negeri Johor – Peringkat Daerah">
+<meta property="og:title" content="Pendaftaran Karnival STEM Johor">
+<meta property="og:description" content="Daftar pasukan dan semak status penyertaan Karnival STEM Generasi Madani Negeri Johor.">
 <style>
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f6fa;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:#14213d;text-align:center;padding:20px;box-sizing:border-box}
-  .c{background:#fff;border-radius:14px;padding:28px 24px;box-shadow:0 2px 14px rgba(20,33,61,.08);max-width:420px}
-  h1{font-size:18px;margin:0 0 6px} p{color:#6b7590;font-size:14px;margin:0 0 18px}
-  a.b{display:inline-block;background:#0b3d91;color:#fff;text-decoration:none;font-weight:700;padding:11px 20px;border-radius:10px}
+  html,body{margin:0;height:100%;background:#f4f6fa;font-family:"Segoe UI",Roboto,Arial,sans-serif}
+  #app{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+  #wait{position:fixed;inset:0;display:grid;place-items:center;color:#3d4a66;font-size:15px;text-align:center;padding:20px}
+  #wait b{display:block;margin:12px 0 4px;color:#0b3d91}
+  .spin{width:34px;height:34px;border:4px solid #dbe3f3;border-top-color:#0b3d91;border-radius:50%;animation:s 0.9s linear infinite;margin:0 auto}
+  @keyframes s{to{transform:rotate(360deg)}}
+  a{color:#0b3d91}
 </style>
 </head>
 <body>
-<div class="c">
-  <h1>Papan Admin Karnival STEM Johor 2027</h1>
-  <p>Membuka papan admin… Log masuk dengan akaun DELIMa (moe-dl.edu.my) jika diminta.</p>
-  <a class="b" id="go" href="#">Buka Papan Admin</a>
+<div id="wait">
+  <div>
+    <div class="spin"></div>
+    <b>Memuatkan sistem pendaftaran…</b>
+    <span id="slow" hidden>Lambat? <a id="direct" href="#" target="_blank" rel="noopener">Buka terus di sini</a></span>
+  </div>
 </div>
+<iframe id="app" title="Pendaftaran Karnival STEM Johor" allow="clipboard-write"></iframe>
+
 <script>
-  /* Tampal URL deployment ADMIN (akses: Anyone within moe-dl.edu.my), tambah ?page=admin */
-  const ADMIN_URL = 'https://script.google.com/macros/s/AKfycbynbBfaVIcBhjDWoX8PZe2ajva8ww93X7iamHQTDCYI8sBPw4hzDOk5KJisOiRZ1hOC/exec?page=admin';
-  document.getElementById('go').href = ADMIN_URL;
-  location.replace(ADMIN_URL);   // terus ke papan admin (tidak dalam iframe kerana perlu log masuk Google)
+  /* ====== TETAPAN: tampal URL web app Apps Script (berakhir dengan /exec) ====== */
+  const WEBAPP_URL   = 'https://script.google.com/macros/s/AKfycbxCP1btfDmvSAGmsLxKpy1E0Z75qh2FXUFJtglrkqb3qcneINNxdZc3ZALAt_9HTCut/exec';
+  /* URL deployment admin (akses: dalam moe-dl.edu.my). Admin dibuka di tab baharu, bukan dalam iframe. */
+  const ADMIN_URL    = 'https://script.google.com/macros/s/AKfycbynbBfaVIcBhjDWoX8PZe2ajva8ww93X7iamHQTDCYI8sBPw4hzDOk5KJisOiRZ1hOC/exec?page=admin';
+
+  {
+    const q = new URLSearchParams(location.search);
+    if (q.get('page') === 'admin' || location.hash === '#admin') {
+      location.replace(ADMIN_URL);            // .../2027stemjohor/#admin → papan admin
+    } else {
+      const f = document.getElementById('app');
+      document.getElementById('direct').href = WEBAPP_URL;
+      f.addEventListener('load', () => { document.getElementById('wait').hidden = true; });
+      setTimeout(() => { document.getElementById('slow').hidden = false; }, 8000);
+      f.src = WEBAPP_URL;
+    }
+  }
 </script>
+<noscript><p style="padding:20px">Sila aktifkan JavaScript, atau buka sistem terus: <a href="https://script.google.com/">script.google.com</a></p></noscript>
 </body>
 </html>
