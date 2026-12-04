@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin – Karnival STEM Johor 2026</title>
+<style>
+  :root{--ink:#14213d;--ink-2:#3d4a66;--muted:#6b7590;--line:#e1e5ee;--bg:#f4f6fa;--card:#fff;--brand:#0b3d91;--accent:#f2a900;--ok:#1a7f4b;--warn:#b26a00;--bad:#b3261e}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+  .demo{background:#fff4d6;color:#6b4b00;text-align:center;font-size:13px;padding:6px;border-bottom:1px solid #f0d58a}
+  header{background:var(--brand);color:#fff;padding:12px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .badge{width:38px;height:38px;border-radius:10px;background:var(--accent);color:#0a2a63;display:grid;place-items:center;font-weight:800;font-size:11px}
+  header h1{font-size:16px;margin:0;flex:1;min-width:200px}
+  header .me{font-size:12.5px;opacity:.85}
+  header select{padding:7px 10px;border-radius:8px;border:0;font:inherit}
+  main{max-width:1280px;margin:0 auto;padding:16px}
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+  .kpi{background:var(--card);border-radius:12px;padding:12px 14px;box-shadow:0 1px 6px rgba(20,33,61,.06)}
+  .kpi b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+  .kpi span{font-size:12px;color:var(--muted)}
+  .row{display:grid;grid-template-columns:1fr 320px;gap:14px;align-items:start}
+  .card{background:var(--card);border-radius:12px;box-shadow:0 1px 6px rgba(20,33,61,.06);padding:14px}
+  .card h2{font-size:14px;margin:0 0 10px}
+  .tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .tools input,.tools select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit}
+  .tools input{flex:1;min-width:180px}
+  .btn{border:0;border-radius:8px;padding:8px 12px;font-weight:600;cursor:pointer;background:var(--brand);color:#fff;font:inherit;font-weight:600}
+  .btn.ghost{background:#eef1f7;color:var(--ink-2)} .btn.ok{background:var(--ok)}
+  .btn:disabled{opacity:.55;cursor:wait}
+  .tbl{width:100%;border-collapse:collapse;font-size:13px}
+  .tbl th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff}
+  .tbl td{padding:7px 6px;border-bottom:1px solid #f0f2f6;vertical-align:middle}
+  .tbl tr:hover td{background:#f9fafc}
+  .tbl select,.tbl input{padding:5px 6px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:12.5px;max-width:140px}
+  .scroll{max-height:62vh;overflow:auto}
+  .st{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}
+  .s-SEDANG{background:#fff1d6;color:var(--warn)}.s-DITERIMA{background:#dcf3e6;color:var(--ok)}.s-HADIR{background:#dbe7fb;color:var(--brand)}.s-DITOLAK{background:#fbe1df;color:var(--bad)}
+  .bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12.5px}
+  .bar .l{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar .t{height:8px;border-radius:4px;background:var(--brand);min-width:2px}
+  .bar .n{width:28px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+  .muted{color:var(--muted);font-size:12px}
+  .link{color:var(--brand);cursor:pointer;text-decoration:underline}
+  dialog{border:0;border-radius:14px;padding:0;max-width:640px;width:94vw;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+  dialog .hd{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+  dialog .bd{padding:14px 18px;max-height:70vh;overflow:auto}
+  dialog table{width:100%;border-collapse:collapse;font-size:13px}
+  dialog td{padding:5px 6px;border-bottom:1px solid #f0f2f6;vertical-align:top}
+  dialog td:first-child{color:var(--muted);width:38%}
+  .imgs{display:flex;gap:10px;margin-top:10px}.imgs img{max-height:140px;max-width:48%;border:1px solid var(--line);border-radius:8px}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 14px;border-radius:8px;display:none;z-index:9}
+  .deny{max-width:520px;margin:60px auto;text-align:center}
+  @media(max-width:900px){.row{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="demo" id="demoBar" hidden>Mod pratonton admin – data contoh sahaja. · <a href="index.html">← Kembali ke borang</a></div>
+<header>
+  <div class="badge">STEM</div>
+  <h1>Papan Pemuka Pendaftaran · Karnival STEM Johor <span id="yr">2026</span></h1>
+  <select id="ppd"></select>
+  <span class="me" id="me"></span>
+</header>
+
+<main id="app" hidden>
+  <div class="kpis" id="kpis"></div>
+  <div class="row">
+    <section class="card">
+      <div class="tools">
+        <input id="q" placeholder="Cari sekolah, pasukan, guru, ID…">
+        <select id="fStatus"><option value="">Semua status</option></select>
+        <select id="fComp"><option value="">Semua pertandingan</option></select>
+        <button class="btn ok" id="bulkOk" title="Tukar semua rekod SEDANG DIPROSES yang dipaparkan kepada DITERIMA">Terima semua dipaparkan</button>
+        <button class="btn ghost" id="csv">Muat turun CSV</button>
+      </div>
+      <div class="scroll">
+        <table class="tbl"><thead><tr><th>ID</th><th>Sekolah</th><th>Pertandingan / Pasukan</th><th>Status</th><th>Pencapaian</th><th>Kod Pasukan</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+      </div>
+      <div class="muted" id="count" style="margin-top:8px"></div>
+    </section>
+    <aside>
+      <div class="card" style="margin-bottom:14px">
+        <h2>Tanda Kehadiran</h2>
+        <p class="muted" style="margin:0 0 8px">Imbas QR pada slip dengan kamera telefon, kemudian taip / tampal ID di sini.</p>
+        <div class="tools" style="margin:0"><input id="hadirId" placeholder="ID pendaftaran"><button class="btn" id="hadirBtn">Hadir</button></div>
+        <div class="muted" id="hadirOut"></div>
+      </div>
+      <div class="card"><h2>Pasukan mengikut pertandingan</h2><div id="bars"></div></div>
+    </aside>
+  </div>
+</main>
+<div class="deny" id="deny" hidden></div>
+
+<dialog id="dlg"><div class="hd"><b id="dTitle"></b><button class="btn ghost" onclick="dlg.close()">Tutup</button></div><div class="bd" id="dBody"></div></dialog>
+<dialog id="ask"><div class="bd" id="askMsg" style="padding:18px"></div><div class="hd" style="border-top:1px solid var(--line);border-bottom:0;justify-content:flex-end;gap:8px"><button class="btn ghost" id="askNo">Tidak</button><button class="btn" id="askYes">Ya</button></div></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+const LIVE = typeof google !== 'undefined' && google.script && google.script.run;
+function call(fn, ...args){ return new Promise((ok, fail) => {
+  if (LIVE) return google.script.run.withSuccessHandler(ok).withFailureHandler(e => fail(e && e.message ? e : new Error(String(e))))[fn](...args);
+  setTimeout(() => { try { ok(DEMO[fn](...args)); } catch(e){ fail(e); } }, 250); }); }
+
+/* ---------- Data contoh ---------- */
+const DEMO = (() => {
+  const comps = ['Bridge Building Competition','Drone Challenge','Innovators of Tomorrow','Robot Battle Challenge','STEM Talent Show','Water Rocket Challenge'];
+  const st = ['SEDANG DIPROSES','DITERIMA','DITERIMA','DITERIMA','HADIR'];
+  const nm = ['AHMAD','NUR','LIM','KAVIN','SITI','TAN','ARJUN','AISYAH','DANIAL','MEI LING'];
+  const rows = Array.from({length:28}, (_,i) => ({ID:(0x1a2b3c00+i*7919).toString(16).slice(-8), PPD:'PPD MUAR', PERINGKAT:i%3?'RENDAH':'MENENGAH', KODSEKOLAH:'JBA'+(1000+i%9), NAMASEKOLAH:(i%3?'SK':'SMK')+' CONTOH '+(1+i%9), KAWASAN:i%2?'BANDAR':'LUAR BANDAR',
+    'NAMA GURU PEMBIMBING':'CIKGU CONTOH '+(i+1), 'NO. KP GP':'800101015555', 'E-MEL ID DELIMA':'g-contoh'+i+'@moe-dl.edu.my','NO TELEFON':'0123456789', KATEGORI:'SEKOLAH RENDAH', PERTANDINGAN:comps[i%6], 'NAMA PASUKAN':'PASUKAN '+String.fromCharCode(65+i%26)+(i+1),
+    TAJUK:'', BIDANG:'', TEMA:'', 'URL GD':'', URL:'', 'NAMA PESERTA 1':nm[i%10]+' A', 'NO. KP PESERTA 1':'150101011111','BANGSA PESERTA 1':'MELAYU','JANTINA PESERTA 1':'L',
+    'NAMA PESERTA 2':nm[(i+3)%10]+' B','NO. KP PESERTA 2':'150202022222','BANGSA PESERTA 2':'CINA','JANTINA PESERTA 2':'P','NAMA PESERTA 3':'','NO. KP PESERTA 3':'','BANGSA PESERTA 3':'','JANTINA PESERTA 3':'',
+    'PENGESAHAN PT':st[i%5], PENCAPAIAN:'', 'KOD PASUKAN':'', 'COP SEKOLAH':'', 'COP PGB':'', TARIKH:'0'+(1+i%9)+'/07/2026 09:'+String(10+i).slice(-2)}));
+  return {
+    getAdminContext: () => ({email:'pt.muar@contoh.edu.my', superadmin:false, ppd:['PPD MUAR'], status:['SEDANG DIPROSES','DITERIMA','HADIR','DITOLAK'], pencapaian:['','1.JOHAN','2.NAIB JOHAN','3.KETIGA','4.KEEMPAT','5.KELIMA'], tahun:2026}),
+    getSenarai: () => rows,
+    kemaskini: (id, u) => { Object.assign(rows.find(r => r.ID===id), u); return true; },
+    kemaskiniPukal: (ids, u) => { ids.forEach(id => Object.assign(rows.find(r => r.ID===id), u)); return ids.length; },
+    tandaHadir: id => { const r = rows.find(x => x.ID===id.trim()); if (!r) throw new Error('ID '+id+' tidak dijumpai.'); r['PENGESAHAN PT']='HADIR'; return {id:r.ID, pasukan:r['NAMA PASUKAN'], sekolah:r.NAMASEKOLAH, pertandingan:r.PERTANDINGAN}; },
+    getGambar: () => ''
+  };
+})();
+
+/* ---------- Keadaan ---------- */
+let CTX = null, ROWS = [], VIEW = [];
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t){ const e=$('#toast'); e.textContent=t; e.style.display='block'; clearTimeout(e._t); e._t=setTimeout(()=>e.style.display='none',3500); }
+function ask(msg){ return new Promise(res => { const d=$('#ask'); $('#askMsg').textContent=msg; d.showModal();
+  $('#askYes').onclick=()=>{d.close();res(true)}; $('#askNo').onclick=()=>{d.close();res(false)}; d.oncancel=()=>res(false); }); }
+const stCls = s => 's-' + String(s||'').split(' ')[0];
+
+if (!LIVE) $('#demoBar').hidden = false;
+call('getAdminContext').then(c => {
+  CTX = c; $('#me').textContent = c.email + (c.superadmin ? ' · Pentadbir Negeri' : ' · PT Daerah');
+  $('#yr').textContent = c.tahun;
+  if (!c.email || !c.ppd.length) { $('#deny').hidden = false; $('#deny').innerHTML = `<h2>Tiada akses</h2><p class="muted">${c.email ? 'Akaun <b>'+esc(c.email)+'</b> tidak tersenarai dalam tab PT DAERAH.' : 'Sila log masuk dengan akaun DELIMa.'}</p>`; $('#ppd').hidden = true; return; }
+  $('#ppd').innerHTML = c.ppd.map(p => `<option>${esc(p)}</option>`).join('');
+  $('#fStatus').innerHTML += c.status.map(s => `<option>${esc(s)}</option>`).join('');
+  $('#app').hidden = false; load();
+}).catch(e => toast(e.message));
+
+function load(){
+  $('#tb').innerHTML = '<tr><td colspan="7" class="muted">Memuatkan…</td></tr>';
+  call('getSenarai', $('#ppd').value, CTX.tahun).then(r => {
+    ROWS = r; const comps = [...new Set(r.map(x => x.PERTANDINGAN))].sort();
+    $('#fComp').innerHTML = '<option value="">Semua pertandingan</option>' + comps.map(c => `<option>${esc(c)}</option>`).join('');
+    render();
+  }).catch(e => toast(e.message));
+}
+$('#ppd').onchange = load;
+['q','fStatus','fComp'].forEach(id => $('#'+id).addEventListener('input', render));
+
+function render(){
+  const q = $('#q').value.toLowerCase(), fs = $('#fStatus').value, fc = $('#fComp').value;
+  VIEW = ROWS.filter(r => (!fs || r['PENGESAHAN PT']===fs) && (!fc || r.PERTANDINGAN===fc) &&
+    (!q || [r.ID,r.KODSEKOLAH,r.NAMASEKOLAH,r['NAMA PASUKAN'],r['NAMA GURU PEMBIMBING'],r['NAMA PESERTA 1'],r['NAMA PESERTA 2'],r['NAMA PESERTA 3']].join(' ').toLowerCase().includes(q)));
+  // KPI
+  const cnt = s => ROWS.filter(r => r['PENGESAHAN PT']===s).length;
+  const peserta = ROWS.reduce((n,r) => n + [1,2,3].filter(k => r['NAMA PESERTA '+k]).length, 0);
+  $('#kpis').innerHTML = [['Jumlah pasukan',ROWS.length],['Sedang diproses',cnt('SEDANG DIPROSES')],['Diterima',cnt('DITERIMA')],['Hadir',cnt('HADIR')],['Jumlah murid',peserta]]
+    .map(k => `<div class="kpi"><b>${k[1]}</b><span>${k[0]}</span></div>`).join('');
+  // Bar pertandingan
+  const by = {}; ROWS.forEach(r => by[r.PERTANDINGAN] = (by[r.PERTANDINGAN]||0)+1);
+  const max = Math.max(1, ...Object.values(by));
+  $('#bars').innerHTML = Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v]) => `<div class="bar"><span class="l" title="${esc(k)}">${esc(k)}</span><span class="t" style="width:${Math.round(v/max*90)}px"></span><span class="n">${v}</span></div>`).join('') || '<p class="muted">Tiada data.</p>';
+  // Jadual
+  const so = v => CTX.status.map(s => `<option${s===v?' selected':''}>${esc(s)}</option>`).join('');
+  const po = v => CTX.pencapaian.map(s => `<option value="${esc(s)}"${s===v?' selected':''}>${esc(s?s.replace(/^\d\./,''):'—')}</option>`).join('');
+  $('#tb').innerHTML = VIEW.map(r => `<tr data-id="${esc(r.ID)}">
+    <td><code>${esc(r.ID)}</code><div class="muted">${esc(r.TARIKH)}</div></td>
+    <td>${esc(r.NAMASEKOLAH)}<div class="muted">${esc(r.KODSEKOLAH)} · ${esc(r.PERINGKAT)}</div></td>
+    <td>${esc(r.PERTANDINGAN)}<div class="muted">${esc(r['NAMA PASUKAN'])}</div></td>
+    <td><select data-k="PENGESAHAN PT" class="${stCls(r['PENGESAHAN PT'])}">${so(r['PENGESAHAN PT'])}</select></td>
+    <td><select data-k="PENCAPAIAN">${po(r.PENCAPAIAN)}</select></td>
+    <td><input data-k="KOD PASUKAN" value="${esc(r['KOD PASUKAN'])}" size="7"></td>
+    <td><span class="link" data-detail>Butiran</span></td></tr>`).join('') || '<tr><td colspan="7" class="muted">Tiada rekod.</td></tr>';
+  $('#count').textContent = `${VIEW.length} daripada ${ROWS.length} rekod dipaparkan`;
+}
+
+/* Simpan perubahan sebaris */
+$('#tb').addEventListener('change', async e => {
+  const el = e.target, k = el.dataset.k; if (!k) return;
+  const id = el.closest('tr').dataset.id, r = ROWS.find(x => x.ID===id), old = r[k];
+  let emel = false;
+  if (k==='PENGESAHAN PT' && (el.value==='DITERIMA' || el.value==='DITOLAK')) emel = await ask('Hantar e-mel makluman status kepada guru pembimbing?');
+  el.disabled = true;
+  call('kemaskini', id, {[k]: el.value}, emel).then(() => { r[k] = el.value; toast('Disimpan: ' + k + ' → ' + (el.value||'—')); render(); })
+    .catch(x => { el.value = old; toast(x.message); }).finally(() => el.disabled = false);
+});
+$('#tb').addEventListener('click', e => { if (e.target.dataset.detail === undefined) return; showDetail(ROWS.find(x => x.ID===e.target.closest('tr').dataset.id)); });
+
+function showDetail(r){
+  $('#dTitle').textContent = r['NAMA PASUKAN'] + ' · ' + r.ID;
+  const f = ['PPD','PERINGKAT','KODSEKOLAH','NAMASEKOLAH','KAWASAN','NAMA GURU PEMBIMBING','NO. KP GP','E-MEL ID DELIMA','NO TELEFON','PERTANDINGAN','TAJUK','BIDANG','TEMA','URL GD','URL',
+    'NAMA PESERTA 1','NO. KP PESERTA 1','BANGSA PESERTA 1','JANTINA PESERTA 1','NAMA PESERTA 2','NO. KP PESERTA 2','BANGSA PESERTA 2','JANTINA PESERTA 2','NAMA PESERTA 3','NO. KP PESERTA 3','BANGSA PESERTA 3','JANTINA PESERTA 3','PENGESAHAN PT','PENCAPAIAN','KOD PASUKAN','TARIKH'];
+  $('#dBody').innerHTML = '<table>' + f.filter(k => r[k]).map(k => `<tr><td>${esc(k)}</td><td>${/^https?:/.test(r[k]) ? `<a href="${esc(r[k])}" target="_blank">${esc(r[k])}</a>` : esc(r[k])}</td></tr>`).join('') + '</table><div class="imgs" id="imgs"></div>';
+  $('#dlg').showModal();
+  ['COP SEKOLAH','COP PGB'].filter(k => r[k]).forEach(k => call('getGambar', r[k], r.PPD).then(src => { if (src) $('#imgs').insertAdjacentHTML('beforeend', `<img title="${esc(k)}" src="${src}">`); }));
+}
+
+/* Terima pukal */
+$('#bulkOk').onclick = async () => {
+  const ids = VIEW.filter(r => r['PENGESAHAN PT']==='SEDANG DIPROSES').map(r => r.ID);
+  if (!ids.length) return toast('Tiada rekod SEDANG DIPROSES dalam paparan.');
+  if (!(await ask(`Tukar ${ids.length} rekod kepada DITERIMA?`))) return;
+  const b = $('#bulkOk'); b.disabled = true;
+  call('kemaskiniPukal', ids, {'PENGESAHAN PT':'DITERIMA'}).then(n => { ROWS.forEach(r => { if (ids.includes(r.ID)) r['PENGESAHAN PT']='DITERIMA'; }); render(); toast(n + ' rekod diterima.'); })
+    .catch(x => toast(x.message)).finally(() => b.disabled = false);
+};
+
+/* Kehadiran */
+$('#hadirBtn').onclick = () => {
+  const id = $('#hadirId').value.trim(); if (!id) return;
+  call('tandaHadir', id).then(r => { $('#hadirOut').innerHTML = `✅ <b>${esc(r.pasukan)}</b> (${esc(r.sekolah)}) – ${esc(r.pertandingan)}`; $('#hadirId').value=''; const x = ROWS.find(z => z.ID===r.id); if (x) { x['PENGESAHAN PT']='HADIR'; render(); } })
+    .catch(x => { $('#hadirOut').textContent = '❌ ' + x.message; });
+};
+$('#hadirId').addEventListener('keydown', e => { if (e.key==='Enter') $('#hadirBtn').click(); });
+
+/* CSV (ikut paparan semasa) */
+$('#csv').onclick = () => {
+  if (!VIEW.length) return toast('Tiada data.');
+  const cols = Object.keys(VIEW[0]).filter(k => !/^COP /.test(k));
+  const q = v => '"' + String(v==null?'':v).replace(/"/g,'""') + '"';
+  const csv = '﻿' + [cols.map(q).join(','), ...VIEW.map(r => cols.map(c => q(c.startsWith('NO. KP') && r[c] ? '="' + r[c] + '"' : r[c])).join(','))].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'}));
+  a.download = `KSTEM2026_${$('#ppd').value.replace(/\s+/g,'_')}.csv`; a.click();
+};
+</script>
+</body>
+</html>
