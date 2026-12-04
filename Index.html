@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin – Karnival STEM Johor 2027</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f6fa;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:#14213d;text-align:center;padding:20px;box-sizing:border-box}
+  .c{background:#fff;border-radius:14px;padding:28px 24px;box-shadow:0 2px 14px rgba(20,33,61,.08);max-width:420px}
+  h1{font-size:18px;margin:0 0 6px} p{color:#6b7590;font-size:14px;margin:0 0 18px}
+  a.b{display:inline-block;background:#0b3d91;color:#fff;text-decoration:none;font-weight:700;padding:11px 20px;border-radius:10px}
+</style>
+</head>
+<body>
+<div class="c">
+  <h1>Papan Admin Karnival STEM Johor 2027</h1>
+  <p>Membuka papan admin… Log masuk dengan akaun DELIMa (moe-dl.edu.my) jika diminta.</p>
+  <a class="b" id="go" href="#">Buka Papan Admin</a>
+</div>
+<script>
+  /* Tampal URL deployment ADMIN (akses: Anyone within moe-dl.edu.my), tambah ?page=admin */
+  const ADMIN_URL = 'https://script.google.com/macros/s/AKfycbynbBfaVIcBhjDWoX8PZe2ajva8ww93X7iamHQTDCYI8sBPw4hzDOk5KJisOiRZ1hOC/exec?page=admin';
+  document.getElementById('go').href = ADMIN_URL;
+  location.replace(ADMIN_URL);   // terus ke papan admin (tidak dalam iframe kerana perlu log masuk Google)
+</script>
+</body>
+</html>
